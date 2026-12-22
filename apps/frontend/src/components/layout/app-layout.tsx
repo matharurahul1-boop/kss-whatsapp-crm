@@ -13,7 +13,7 @@ export function AppLayout() {
         <Topbar />
 
         {/* scroll-area: only this div scrolls on mobile */}
-        <main className="scroll-area min-h-0 rounded-2xl px-1 pb-28 pt-2 sm:px-2 sm:pt-3 lg:px-3 lg:pb-6">
+        <main className="scroll-area relative min-h-0 rounded-2xl px-1 pb-28 pt-2 sm:px-2 sm:pt-3 lg:px-3 lg:pb-6">
           <div className="mx-auto max-w-7xl animate-fade-in">
             <Outlet />
           </div>
