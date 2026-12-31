@@ -2,10 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
-import { FestiveProvider } from "@handysolver/festive";
 import App from "./App";
 import { AuthProvider } from "./lib/auth-context";
 import { ToastProvider } from "./components/ui/toast";
+import { FestivalProvider } from "./lib/new-year";
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -20,9 +20,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <ToastProvider>
         <BrowserRouter>
           <AuthProvider>
-            <FestiveProvider app="kss-whatsapp-crm" apiUrl="https://festival-api-coral.vercel.app">
+            <FestivalProvider>
               <App />
-            </FestiveProvider>
+            </FestivalProvider>
           </AuthProvider>
         </BrowserRouter>
       </ToastProvider>

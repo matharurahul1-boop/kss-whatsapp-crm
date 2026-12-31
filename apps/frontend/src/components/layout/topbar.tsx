@@ -10,6 +10,8 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel } from "@/components/ui/dropdown-menu";
 import { SidebarNav } from "./sidebar";
+import { NewYearBackdrop, NewYearGreeting } from "./new-year-navbar";
+import { useNewYear } from "@/lib/new-year";
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api";
 import { WhatsAppAccount } from "@/lib/types";
@@ -19,6 +21,7 @@ export function Topbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const newYear = useNewYear();
 
   const { data: account } = useQuery({
     queryKey: ["whatsapp-account"],
@@ -27,8 +30,9 @@ export function Topbar() {
   });
 
   return (
-    <header className="app-topbar sticky top-0 z-30 isolate flex h-14 shrink-0 items-center gap-2 rounded-[20px] border border-border/60 bg-card/90 px-3 shadow-pop backdrop-blur-xl sm:px-4 lg:rounded-3xl" style={{ boxShadow: "0 8px 28px -6px rgb(34 21 8 / 0.14), inset 0 1px 0 hsl(0 0% 100% / 0.65)" }}>
+    <header className={`${newYear ? "ny-topbar " : ""}app-topbar sticky top-0 z-30 isolate flex h-14 shrink-0 items-center gap-2 rounded-[20px] border border-border/60 bg-card/90 px-3 shadow-pop backdrop-blur-xl sm:px-4 lg:rounded-3xl`} style={newYear ? undefined : { boxShadow: "0 8px 28px -6px rgb(34 21 8 / 0.14), inset 0 1px 0 hsl(0 0% 100% / 0.65)" }}>
       <FestiveSurface />
+      {newYear && <NewYearBackdrop />}
       <Button variant="ghost" size="icon" className="topbar-menu shrink-0 lg:hidden" aria-label="Open navigation menu" onClick={() => setMobileOpen(true)}>
         <Menu className="h-5 w-5" />
       </Button>
@@ -48,6 +52,8 @@ export function Topbar() {
           className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
+
+      {newYear && <NewYearGreeting year={newYear} />}
 
       <div className="topbar-actions ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
         {(user?.role === "MANAGER" || user?.role === "ADMIN") && <>
